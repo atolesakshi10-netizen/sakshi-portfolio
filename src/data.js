@@ -89,6 +89,7 @@ export const certs = [
   { title:'AWS Cloud Practitioner Essentials', org:'AWS Training & Certification', date:'Jan 2026', slug:'aws-practitioner', ext:'pdf' },
   { title:'AWS Technical Essentials', org:'AWS Training & Certification', date:'Jan 2026', slug:'aws-technical', ext:'pdf' },
   { title:'Web3 and Blockchain in Global Commerce', org:'INSEAD · Coursera', date:'Jan 2026', slug:'web3', ext:'pdf' },
+  { title:'Hyperledger Fabric Basic to Advance Course', org:'100xCoders', date:'Nov 2026', slug:'hyperledger-fabric', ext:'pdf' },
   { title:'Deloitte Cyber Job Simulation', org:'Deloitte · Forage', date:'Dec 2025', slug:'deloitte-cyber', ext:'pdf' },
   { title:'Cybersecurity Analyst Job Simulation', org:'Tata · Forage', date:'Dec 2025', slug:'tata-cyber', ext:'pdf' },
   { title:'Deloitte Data Analytics Job Simulation', org:'Deloitte · Forage', date:'Dec 2025', slug:'deloitte-data', ext:'pdf' },
