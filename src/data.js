@@ -93,11 +93,6 @@ export const certs = [
   { title:'Deloitte Cyber Job Simulation', org:'Deloitte · Forage', date:'Dec 2025', slug:'deloitte-cyber', ext:'pdf' },
   { title:'Cybersecurity Analyst Job Simulation', org:'Tata · Forage', date:'Dec 2025', slug:'tata-cyber', ext:'pdf' },
   { title:'Deloitte Data Analytics Job Simulation', org:'Deloitte · Forage', date:'Dec 2025', slug:'deloitte-data', ext:'pdf' },
-  { title:'Blockchain Technology Internship', org:'SkillInfyTech IT Solutions', date:'May 2026', slug:'skillinfytech', ext:'pdf' },
-  { title:'Cyber Security Internship (Future Interns)', org:'Future Interns', date:'Jun 2026', slug:'future-interns', ext:'png' },
-  { title:'Cyber Security Internship', org:'Corizo · IIT Bombay Mood Indigo', date:'Jul 2025', slug:'corizo-internship', ext:'pdf' },
-  { title:'Cyber Security Training', org:'Corizo', date:'Jul 2025', slug:'corizo-training', ext:'pdf' },
-  { title:'Offensive Cyber Security – Experience Letter', org:'InLighnX Global', date:'Aug 2025', slug:'inlighnx', ext:'pdf' },
   { title:'Hyperledger Fabric Basic to Advance Course', org:'100xCoders', date:'Nov 2026', slug:'hyperledger-fabric', ext:'pdf' },
 ].map(c => ({...c, thumb:t(c.slug), file:`/certs/${c.slug}.${c.ext}`}));
 

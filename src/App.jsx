@@ -3,7 +3,7 @@ import {motion,AnimatePresence} from 'framer-motion';
 import {Menu,X,Github,Linkedin,Mail,Download,ArrowRight,ExternalLink,Eye,Award,GraduationCap,ShieldCheck,Leaf,Home,Lock,ScanSearch,FileLock,Wallet,Send,Sparkles,Boxes} from 'lucide-react';
 import {profile,skills,projects,internships,certs,achievements} from './data';
 
-const NAV=['Home','About','Education','Skills','Projects','Experience','Certifications','Achievements','Contact'];
+const NAV=['Home','About','Education','Skills','Projects','Internships','Certifications','Achievements','Contact'];
 const ICONS={shield:ShieldCheck,leaf:Leaf,home:Home,lock:Lock,scan:ScanSearch,file:FileLock,wallet:Wallet};
 const Orbs=()=>(<div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"><div className="orb -left-20 top-10 h-96 w-96 bg-[#F4B8A8]"/><div className="orb right-0 top-1/3 h-[28rem] w-[28rem] bg-[#E9A5B4]" style={{animationDelay:'-5s'}}/><div className="orb bottom-0 left-1/3 h-80 w-80 bg-[#EBC48F]" style={{animationDelay:'-9s'}}/></div>);
 const Marquee=()=>{const all=Object.values(skills).flat();return(<div className="overflow-hidden py-6" aria-hidden><div className="marquee">{[...all,...all].map((s,i)=><span key={i} className="glass whitespace-nowrap rounded-full px-5 py-2 text-sm text-lav-700">{s}</span>)}</div></div>)};
@@ -93,11 +93,12 @@ function Projects(){
       </motion.div></motion.div>}</AnimatePresence></Sec>);
 }
 
-const Experience=()=>(<Sec id="Experience" eyebrow="Internships" title="Internship Experience"><div className="relative ml-3 border-l border-lav-300 pl-8 md:ml-6">
+const Experience=()=>(<Sec id="Internships" eyebrow="Professional experience" title="Internship Experience"><div className="relative ml-3 border-l border-lav-300 pl-8 md:ml-6">
   {internships.map((x,i)=>(<Reveal key={x.role+x.org} delay={i*.05} className="relative mb-10 last:mb-0"><span className="absolute -left-[41px] top-2 h-4 w-4 rounded-full border-4 border-pearl bg-lav-500"/>
     <div className="glass rounded-3xl p-6"><p className="text-xs uppercase tracking-widest text-lav-500">{x.when}</p><h3 className="mt-1 font-serif text-xl">{x.role}</h3><p className="text-sm text-ink/60">{x.org}</p>
       <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-ink/75">{x.points.map(p=><li key={p}>{p}</li>)}</ul>
-      <div className="mt-4 flex flex-wrap gap-1.5">{x.tech.map(t=><span key={t} className="rounded-full bg-lav-50 px-2.5 py-0.5 text-xs text-lav-700">{t}</span>)}</div></div></Reveal>))}</div></Sec>);
+      <div className="mt-4 flex flex-wrap gap-1.5">{x.tech.map(t=><span key={t} className="rounded-full bg-lav-50 px-2.5 py-0.5 text-xs text-lav-700">{t}</span>)}</div>
+      {x.cert&&<div className="mt-5 border-t border-lav-100 pt-5"><p className="mb-3 text-xs uppercase tracking-widest text-lav-500">Internship certificate / experience letter</p><div className="flex flex-wrap items-center gap-3"><img src={`/certs/thumbs/${x.cert}.jpg`} alt={`${x.org} certificate preview`} onError={e=>{e.currentTarget.style.display='none';}} className="h-20 w-32 rounded-xl border border-white object-cover object-top"/><div className="flex flex-wrap gap-2"><a className="btn btn-dark !py-2" href={`/certs/${x.cert}.${x.cert==='future-interns'?'png':'pdf'}`} target="_blank" rel="noreferrer"><Eye size={15}/> View certificate</a><a className="btn btn-soft !py-2" href={`/certs/${x.cert}.${x.cert==='future-interns'?'png':'pdf'}`} download><Download size={15}/> Download</a></div></div></div>}</div></Reveal>))}</div></Sec>);
 
 const Certs=()=>(<Sec id="Certifications" eyebrow="Credentials" title="Certifications"><div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
   {certs.map((c,i)=>(<Reveal key={c.slug} delay={(i%3)*.07} className="glass group overflow-hidden rounded-3xl">
